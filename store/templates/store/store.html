@@ -1,0 +1,161 @@
+{% extends "eco/base.html" %} 
+{% load static %} 
+{% block content %}
+<section class="py-8">
+  <div class="max-w-7xl mx-auto px-4">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+      <!-- SIDEBAR -->
+      <aside class="md:col-span-1">
+        <div class="bg-white rounded shadow-sm border-gray-200">
+          <!-- Categories -->
+          <div class="border-b border-gray-200">
+            <button
+              class="w-full flex justify-between items-center px-4 py-3 font-semibold toggle-btn"
+            >
+              Categories
+              <i class="fa fa-chevron-down text-sm transition-transform"></i>
+            </button>
+
+            <div class="px-4 pb-4 toggle-content">
+              <ul class="space-y-2 text-sm text-gray-700">
+                <li><a href="{% url 'store' %}" class="hover:text-blue-600">All Products</a></li>
+                {% for category in links %}
+                  <li><a href="{{category.get_url}}" class="hover:text-blue-600">{{category.category_name}}</a></li>
+                {% endfor %}
+              </ul>
+            </div>
+          </div>
+
+          <!-- Sizes -->
+          <div class="border-b border-gray-200">
+            <button
+              class="w-full flex justify-between items-center px-4 py-3 font-semibold toggle-btn"
+            >
+              Sizes
+              <i class="fa fa-chevron-down text-sm transition-transform"></i>
+            </button>
+
+            <div class="px-4 pb-4 flex flex-wrap gap-2 toggle-content">
+              <!-- checkboxes -->
+              <label class="cursor-pointer">
+                <input type="checkbox" class="hidden peer" />
+                <span
+                  class="px-3 py-1 border rounded peer-checked:bg-blue-600 peer-checked:text-white"
+                  >XS</span
+                >
+              </label>
+              <label class="cursor-pointer">
+                <input type="checkbox" class="hidden peer" />
+                <span
+                  class="px-3 py-1 border rounded peer-checked:bg-blue-600 peer-checked:text-white"
+                  >SM</span
+                >
+              </label>
+              <label class="cursor-pointer">
+                <input type="checkbox" class="hidden peer" />
+                <span
+                  class="px-3 py-1 border rounded peer-checked:bg-blue-600 peer-checked:text-white"
+                  >LG</span
+                >
+              </label>
+              <label class="cursor-pointer">
+                <input type="checkbox" class="hidden peer" />
+                <span
+                  class="px-3 py-1 border rounded peer-checked:bg-blue-600 peer-checked:text-white"
+                  >XXL</span
+                >
+              </label>
+            </div>
+          </div>
+
+          <!-- Price -->
+          <div>
+            <button
+              class="w-full flex justify-between items-center px-4 py-3 font-semibold toggle-btn"
+            >
+              Price range
+              <i class="fa fa-chevron-down text-sm transition-transform"></i>
+            </button>
+
+            <div class="px-4 pb-4 space-y-3 toggle-content">
+              <div class="flex gap-2">
+                <select class="w-1/2 border rounded px-2 py-1">
+                  <option>$0</option>
+                  <option>$50</option>
+                  <option>$100</option>
+                </select>
+                <select class="w-1/2 border rounded px-2 py-1">
+                  <option>$50</option>
+                  <option>$100</option>
+                  <option>$200</option>
+                </select>
+              </div>
+              <button class="w-full bg-blue-600 text-white py-2 rounded">
+                Apply
+              </button>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- PRODUCTS -->
+      <main class="md:col-span-3">
+        <div class="border-b  pb-3 mb-4 border-gray-200">
+          <span class="text-gray-600 text-sm">{{products.count}} Items found</span>
+        </div>
+        
+        
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+           
+            <!-- Product Card -->
+          {% for product in products %}
+            <div class="bg-white rounded shadow-sm border-gray-200 ">
+               <a href="{{product.get_url}}">
+              <div class="h-[220px] flex justify-center items-center">
+               
+                 <img src="{{product.images.url}}" class="h-full object-contain" />
+             
+              </div>
+                 </a>
+              <div class="p-4">
+                <a
+                  href="{{product.get_url}}"
+                  class="block font-semibold mb-2 hover:text-blue-600"
+                >
+                  {{product.product_name}}
+                </a>
+                <div class="mb-3">
+                  <a href="{{product.get_url}}">
+                  <span class="font-bold text-lg">{{product.price}}</span>
+                  </a>
+                  <del class="text-gray-400 ml-2">$1980</del>
+                </div>
+                <button
+                  class="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700"
+                >
+                  Add to cart
+                </button>
+              </div>
+            </div>
+          {% endfor %}
+            <!-- Duplicate cards (same structure) -->
+            <!-- Copy this card for all products -->
+          </div>
+        
+        <!-- Pagination -->
+        <div class="flex justify-center mt-8">
+          <nav class="flex space-x-1">
+            <a class="px-3 py-1 border rounded text-gray-400 cursor-not-allowed"
+              >Previous</a
+            >
+            <a class="px-3 py-1 border rounded bg-blue-600 text-white">1</a>
+            <a class="px-3 py-1 border rounded hover:bg-gray-100">2</a>
+            <a class="px-3 py-1 border rounded hover:bg-gray-100">3</a>
+            <a class="px-3 py-1 border rounded hover:bg-gray-100">Next</a>
+          </nav>
+        </div>
+      </main>
+    </div>
+  </div>
+</section>
+{% endblock %}

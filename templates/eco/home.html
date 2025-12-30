@@ -1,0 +1,42 @@
+{% extends "eco/base.html" %}
+{% load static %}
+{% block content %}
+
+<!-- ================= BANNER ================= -->
+<section class="py-4">
+  <div class="max-w-7xl mx-auto px-4">
+    <img src="{% static 'assets/images/banners/cover.jpg' %}" class="rounded w-full">
+  </div>
+</section>
+
+<!-- ================= PRODUCTS ================= -->
+<section class="py-6">
+  <div class="max-w-7xl mx-auto px-4">
+
+    <div class="flex justify-between items-center mb-4">
+      <h3 class="text-xl font-semibold">Popular products</h3>
+      <a href="{% url 'store' %}" class="border px-4 py-2 rounded text-blue-600">See all</a>
+    </div>
+
+    <div class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-6">
+     {% for product in products %}
+        <!-- PRODUCT CARD -->
+        <div class="bg-white rounded shadow hover:shadow-lg">
+          <a href="{{product.get_url}}">
+            <img src="{{product.images.url}}" class="rounded-t">
+          </a>
+          <div class="p-4">
+            <a href="{{product.get_url}}" class="block font-medium">
+              {{product.product_name}}
+            </a>
+            <p class="text-black font-bold mt-1">${{product.price}}.00</p>
+          </div>
+        </div>
+    {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% endblock %}
+
+
