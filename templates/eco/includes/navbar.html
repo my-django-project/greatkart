@@ -1,4 +1,5 @@
 {% load static %}
+{% load widget_tweaks %}
 <!-- ================= HEADER ================= -->
 <header class="bg-white border-b border-b-gray-200">
   <!-- TOP BAR -->
@@ -38,7 +39,8 @@
       <!-- Logo -->
       <div class="col-span-1 md:col-span-3 flex justify-center md:justify-start">
         <a href="{% url 'home' %}" class='cursor-pointer'>
-          <img src="{% static 'assets/images/logo.png' %}" class="h-10">
+          {% comment %} <img src="{% static 'assets/images/logo.png' %}" class="h-10"> {% endcomment %}
+          <h1 class="text-[rgba(0.53,0.25,259,0.8)] font-bold text-2xl">Wela Coder</h1>
         </a>
       </div>
 
@@ -68,12 +70,22 @@
 
       <!-- Search -->
       <div class="col-span-1 md:col-span-4">
-        <form class="flex">
-          <input class="w-full border rounded-l px-4 py-2 border-gray-500 focus:border-gray-800 focus:outline-none" placeholder="Search">
-          <button class="bg-blue-600 px-4 text-white rounded-r">
-            <i class="fa fa-search"></i>
+
+        <form class="flex" method="get" action="{% url 'search' %}">
+
+         <input
+            type="text"
+            name="q"
+            placeholder="Search products or category"
+            class="border px-4 py-2 focus:outline-none w-full border-gray-300 rounded-tl-md rounded-bl-md"
+            value="{{ request.GET.q }}"
+           />
+           <button class="bg-blue-600 px-4 text-white rounded-tr-md rounded-br-md">
+              <i class="fa fa-search"></i>
           </button>
+
         </form>
+
       </div>
 
       <!-- User & Cart -->
@@ -83,9 +95,9 @@
           <a href="./signin.html" class="text-blue-600">Sign in</a> |
           <a href="./register.html" class="text-blue-600">Register</a>
         </div>
-        <a href="./cart.html" class="relative">
+        <a href="{% url 'cart' %}" class="relative">
           <i class="fa fa-shopping-cart text-xl"></i>
-          <span class="absolute -top-2 -right-2 bg-red-600 text-white text-xs px-2 rounded-full">0</span>
+          <span class="absolute -top-2 -right-2 bg-red-600 text-white text-xs px-2 rounded-full">{{cart_count}}</span>
         </a>
       </div>
 

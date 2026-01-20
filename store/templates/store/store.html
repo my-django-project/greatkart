@@ -108,52 +108,108 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
            
             <!-- Product Card -->
-          {% for product in products %}
-            <div class="bg-white rounded shadow-sm border-gray-200 ">
-               <a href="{{product.get_url}}">
-              <div class="h-[220px] flex justify-center items-center">
-               
-                 <img src="{{product.images.url}}" class="h-full object-contain" />
-             
-              </div>
-                 </a>
-              <div class="p-4">
-                <a
-                  href="{{product.get_url}}"
-                  class="block font-semibold mb-2 hover:text-blue-600"
-                >
-                  {{product.product_name}}
-                </a>
-                <div class="mb-3">
-                  <a href="{{product.get_url}}">
-                  <span class="font-bold text-lg">{{product.price}}</span>
-                  </a>
-                  <del class="text-gray-400 ml-2">$1980</del>
+          {% if request.resolver_match.url_name == 'search' %}
+            {% for product in products %}
+              <div class="bg-white rounded shadow-sm border-gray-200 ">
+                <a href="{{product.get_url}}">
+                <div class="h-[220px] flex justify-center items-center">
+                
+                  <img src="{{product.images.url}}" class="h-full object-contain" />
+              
                 </div>
-                <button
-                  class="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700"
-                >
-                  Add to cart
-                </button>
+                  </a>
+                <div class="p-4">
+                  <a
+                    href="{{product.get_url}}"
+                    class="block font-semibold mb-2 hover:text-blue-600"
+                  >
+                    {{product.product_name}}
+                  </a>
+                  <div class="mb-3">
+                    <a href="{{product.get_url}}">
+                    <span class="font-bold text-lg">{{product.price}}</span>
+                    </a>
+                    <del class="text-gray-400 ml-2">$1980</del>
+                  </div>
+                  <a href="{{product.get_url}}" class="cursor-pointer">
+                    <button
+                      class="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700"
+                    >
+                      View Detail
+                    </button>
+                  </a>
+                </div>
               </div>
-            </div>
-          {% endfor %}
+            {% endfor %}
+          {% else %}
+            {% for product in products %}
+              <div class="bg-white rounded shadow-sm border-gray-200 ">
+                <a href="{{product.get_url}}">
+                <div class="h-[220px] flex justify-center items-center">
+                
+                  <img src="{{product.images.url}}" class="h-full object-contain" />
+              
+                </div>
+                  </a>
+                <div class="p-4">
+                  <a
+                    href="{{product.get_url}}"
+                    class="block font-semibold mb-2 hover:text-blue-600"
+                  >
+                    {{product.product_name}}
+                  </a>
+                  <div class="mb-3">
+                    <a href="{{product.get_url}}">
+                    <span class="font-bold text-lg">{{product.price}}</span>
+                    </a>
+                    <del class="text-gray-400 ml-2">$1980</del>
+                  </div>
+                  <a href="{{product.get_url}}" class="cursor-pointer">
+                    <button
+                      class="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700"
+                    >
+                      View Detail
+                    </button>
+                  </a>
+                </div>
+              </div>
+            {% endfor %}
+          {% endif %} 
             <!-- Duplicate cards (same structure) -->
             <!-- Copy this card for all products -->
           </div>
         
         <!-- Pagination -->
-        <div class="flex justify-center mt-8">
-          <nav class="flex space-x-1">
-            <a class="px-3 py-1 border rounded text-gray-400 cursor-not-allowed"
-              >Previous</a
-            >
-            <a class="px-3 py-1 border rounded bg-blue-600 text-white">1</a>
-            <a class="px-3 py-1 border rounded hover:bg-gray-100">2</a>
-            <a class="px-3 py-1 border rounded hover:bg-gray-100">3</a>
-            <a class="px-3 py-1 border rounded hover:bg-gray-100">Next</a>
-          </nav>
-        </div>
+        
+          <div class="flex justify-center mt-8">
+            {% if products.has_other_pages %}
+            <nav class="flex space-x-1">
+              {% if products.has_previous %}
+                    <a href="?page={{ products.previous_page_number }}" class="px-3 py-1 border rounded  cursor-allowed border-black text-black"
+                      >Previous</a
+                    >
+                    {% else %}
+                    <a class="px-3 py-1 border rounded text-gray-400 cursor-not-allowed disabled"
+                      >Previous</a
+                    >
+              {% endif %}
+              {% for i in products.paginator.page_range %}
+                {% if products.number == i %}
+                <a class="px-3 py-1 border rounded bg-blue-600 text-white cursor-pointer">{{i}}</a>
+                {% else %}
+                <a class="px-3 py-1 border rounded hover:bg-gray-100 cursor-pointer" href="?page={{i}}">{{i}}</a>
+                {% endif %}
+              {% endfor %}
+
+                {% if products.has_next %}
+                 <a class="px-3 py-1 border rounded hover:bg-gray-100 cursor-pointer" href="?page={{products.next_page_number}}">Next</a>
+                 {% else %}
+                 <a class="px-3 py-1 border rounded text-gray-400 cursor-not-allowed disabled" >Next</a>
+              {% endif %}
+            </nav>
+            {% endif %}
+          </div>
+        
       </main>
     </div>
   </div>

@@ -40,81 +40,53 @@
             <hr class="border-gray-200">
 
             <!-- COLOR -->
-            <div>
-              <h6 class="font-semibold mb-2">Choose Color</h6>
-              <div class="flex flex-wrap gap-2">
-                <label class="cursor-pointer">
-                  <input type="radio" name="color" class="hidden peer">
-                  <span class="px-3 py-1 border-1 border-[#1e2939] rounded peer-checked:bg-gray-800 peer-checked:text-white">
-                    Silver
-                  </span>
-                </label>
-                <label class="cursor-pointer">
-                  <input type="radio" name="color" class="hidden peer">
-                  <span class="px-3 py-1 border-1 border-[#1e2939] rounded peer-checked:bg-gray-800 peer-checked:text-white">
-                    Gray
-                  </span>
-                </label>
-                <label class="cursor-pointer">
-                  <input type="radio" name="color" class="hidden peer" checked>
-                  <span class="px-3 py-1 border-1 border-[#1e2939] rounded bg-gray-800 text-white">
-                    Gold
-                  </span>
-                </label>
-                <label class="cursor-pointer">
-                  <input type="radio" name="color" class="hidden peer">
-                  <span class="px-3 py-1 border-1 border-[#1e2939] rounded peer-checked:bg-gray-800 peer-checked:text-white">
-                    Black
-                  </span>
-                </label>
-              </div>
-            </div>
+          <form action="{% url 'add_cart' single_product.id %}" method='POST'>
+                {% csrf_token %}
+                  <div>
+                    <h6 class="font-semibold mb-2">Choose Color</h6>
+                    <div class="flex flex-wrap gap-2">
+                    {% for i in single_product.variation_set.colors %}
+                      <label id='color' class="cursor-pointer">
+                        <input type="radio" name="color" class="hidden peer" value="{{i.variation_value}}">
+                        <span class="px-3 py-1 border-1 border-[#1e2939] rounded peer-checked:bg-gray-800 peer-checked:text-white">
+                          {{i.variation_value}}
+                        </span>
+                      </label>
+                    {% endfor %}
+                    </div>
+                  </div>
 
-            <!-- SIZE -->
-            <div>
-              <h6 class="font-semibold mb-2">Select Size</h6>
-              <div class="flex flex-wrap gap-2">
-                <label class="cursor-pointer">
-                  <input type="radio" name="size" class="hidden peer">
-                  <span class="px-3 py-1 border-1  rounded peer-checked:bg-blue-600 peer-checked:text-white">
-                    S
-                  </span>
-                </label>
-                <label class="cursor-pointer">
-                  <input type="radio" name="size" class="hidden peer" checked>
-                  <span class="px-3 py-1 border rounded bg-blue-600 text-white">
-                    M
-                  </span>
-                </label>
-                <label class="cursor-pointer">
-                  <input type="radio" name="size" class="hidden peer">
-                  <span class="px-3 py-1 border rounded peer-checked:bg-blue-600 peer-checked:text-white">
-                    L
-                  </span>
-                </label>
-                <label class="cursor-pointer">
-                  <input type="radio" name="size" class="hidden peer">
-                  <span class="px-3 py-1 border rounded peer-checked:bg-blue-600 peer-checked:text-white">
-                    XL
-                  </span>
-                </label>
-              </div>
-            </div>
-
-            <hr class="border-gray-200">
-
-            <!-- BUTTON -->
-            {% if single_product.stock <= 0 %} 
-             <h5 class="text-red-500 font-bold text-md">Out of Stock</h5>
-            {% else %}
-            <a
-              href="./product-detail.html"
-              class="inline-flex items-center gap-2 bg-blue-600 text-white px-5 py-2 rounded hover:bg-blue-700"
-            >
-              Add to cart
-              <i class="fas fa-shopping-cart"></i>
-            </a>
-            {% endif %}
+                  <!-- SIZE -->
+                  <div class="mt-[1.3rem]">
+                    <h6 class="font-semibold mb-2">Select Size</h6>
+                    <div class="flex flex-wrap gap-2">
+                      {% for i in single_product.variation_set.sizes %}
+                        <label class="cursor-pointer">
+                          <input type="radio" name="size" class="hidden peer" value={{i.variation_value}}>
+                          <span class="px-3 py-1 border-1  rounded peer-checked:bg-blue-600 peer-checked:text-white" value="{{i.variation_value}}">
+                            {{i.variation_value | capfirst}}
+                          </span>
+                        </label>
+                      {% endfor %}
+                    </div>
+                  </div>
+        
+              <!-- BUTTON -->
+                <div class="mt-4.5">
+                  <hr class="border-gray-200 mb-3.5">
+                {% if single_product.stock <= 0 %} 
+                      <h5 class="text-red-500 font-bold text-md">Out of Stock</h5>
+                      {% else %}
+                      
+                      <button type="submit"
+                        class="inline-flex items-center gap-2 bg-blue-600 text-white px-5 py-2 rounded hover:bg-blue-700">
+                        Add to cart
+                        <i class="fas fa-shopping-cart"></i>
+                      </button>
+                      {% endif %}
+               
+                </div>
+          </form>
           </article>
         </main>
       </div>
